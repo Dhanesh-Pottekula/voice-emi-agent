@@ -1,0 +1,51 @@
+{
+  "tag": "smoke-s01",
+  "generated_at_utc": "2026-12-10T14:32:34.364890+00:00",
+  "change_note": "",
+  "compared_against": null,
+  "total_episodes": 1,
+  "passed_episodes": 0,
+  "overall_pass_rate": 0.0,
+  "scenarios_total": 1,
+  "consistent_pass_scenarios": 0,
+  "consistency_rate": 0.0,
+  "zero_disclosure_rate": 1.0,
+  "outcome_accuracy_rate": 0.0,
+  "ptp_accuracy_rate": 1.0,
+  "spoken_format_pass_rate": 1.0,
+  "avg_tone": 5.0,
+  "avg_naturalness": 5.0,
+  "simulator_adherence_rate": 1.0,
+  "avg_cache_hit_ratio": 0.0,
+  "avg_text_llm_p50_ms": 9218.0,
+  "avg_text_llm_p90_ms": 20757.0,
+  "live_voice_latency_from_db": {
+    "real_calls_sampled": 1,
+    "eou_p50_ms": null,
+    "llm_ttft_p50_ms": null,
+    "tts_ttfb_p50_ms": null,
+    "e2e_voice_p50_ms": null,
+    "e2e_voice_p90_ms": null,
+    "barge_in_events_observed": 0
+  },
+  "scenarios": {
+    "S01_happy_path_on_time": {
+      "runs": 1,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "consistent_pass": false,
+      "first_failure_stage": "finalization",
+      "failure_reasons": [
+        "Expected outcome in ['will_pay_on_time'], got 'promise_to_pay'"
+      ],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 37,
+      "tool_arg_errors": 1,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    }
+  }
+}

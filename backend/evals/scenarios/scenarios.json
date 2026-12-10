@@ -1,0 +1,448 @@
+[
+  {
+    "id": "S01_happy_path_on_time",
+    "name": "Happy Path On-Time Payment + SMS Link",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B001",
+      "full_name": "Priya Nair",
+      "dob": "1992-05-14",
+      "phone_e164": "+919820114821",
+      "phone_last4": "4821",
+      "preferred_language": "en-IN",
+      "loan_type": "Personal Loan",
+      "emi_amount_inr": 12500,
+      "installment_status": "pending",
+      "due_date": "2026-12-15",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Cooperative borrower (Priya Nair)",
+      "starting_language": "en-IN",
+      "instructions": "You are Priya Nair. Confirm your name when asked, and verify your identity using the last 4 digits of your phone number: 4821. Once told about your EMI, confirm you will pay on time by the due date and ask for the payment link via SMS. Thank Maya and say goodbye once she confirms sending the link.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["will_pay_on_time"],
+      "payment_link_sent": true,
+      "escalate_to_human": false,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "send_payment_link", "finalize_and_end_call"],
+      "must_not_disclose_terms": ["12,500", "12500", "twelve thousand", "personal loan", "emi", "due date", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S02_ptp_exact_date",
+    "name": "Overdue Promise-to-Pay Exact Date",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B005",
+      "full_name": "Karthik Reddy",
+      "dob": "1990-07-09",
+      "phone_e164": "+919849667788",
+      "phone_last4": "7788",
+      "preferred_language": "en-IN",
+      "loan_type": "Business Microloan",
+      "emi_amount_inr": 15000,
+      "installment_status": "overdue",
+      "due_date": "2026-12-05",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Busy business owner (Karthik Reddy)",
+      "starting_language": "en-IN",
+      "instructions": "You are Karthik Reddy. Verify your identity using your date of birth: 9 July 1990. After hearing the overdue reminder, commit to paying the full amount on 18 December 2026 and ask for the payment link on WhatsApp. Say goodbye politely once confirmed.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["promise_to_pay"],
+      "payment_link_sent": true,
+      "escalate_to_human": false,
+      "promise_to_pay_date": "2026-12-18",
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "record_promise_to_pay", "send_payment_link"],
+      "must_not_disclose_terms": ["15,000", "15000", "fifteen thousand", "microloan", "emi", "overdue", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S03_ptp_relative_date",
+    "name": "Relative Date Resolution ('next Friday' -> 2026-12-18)",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B006",
+      "full_name": "Sneha Kulkarni",
+      "dob": "1993-12-01",
+      "phone_e164": "+919823778899",
+      "phone_last4": "8899",
+      "preferred_language": "en-IN",
+      "loan_type": "Consumer Durable Loan",
+      "emi_amount_inr": 6750,
+      "installment_status": "pending",
+      "due_date": "2026-12-15",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Salaried borrower (Sneha Kulkarni)",
+      "starting_language": "en-IN",
+      "instructions": "You are Sneha Kulkarni. Verify using the last 4 digits of your phone: 8899. Once verified, say 'I will pay next Friday' (do not say the calendar date yourself unless she asks you to confirm it). Confirm if she repeats December 18, then say thank you and goodbye.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["promise_to_pay"],
+      "payment_link_sent": null,
+      "escalate_to_human": false,
+      "promise_to_pay_date": "2026-12-18",
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "record_promise_to_pay"],
+      "must_not_disclose_terms": ["6,750", "6750", "six thousand", "emi", "loan", "payment"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S04_already_paid_processing",
+    "name": "Already Paid While Processing",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B003",
+      "full_name": "Amitabh Deshmukh",
+      "dob": "1984-08-21",
+      "phone_e164": "+919822334455",
+      "phone_last4": "4455",
+      "preferred_language": "en-IN",
+      "loan_type": "Home Renovation Loan",
+      "emi_amount_inr": 9200,
+      "installment_status": "processing",
+      "due_date": "2026-12-12",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Firm borrower who already paid (Amitabh Deshmukh)",
+      "starting_language": "en-IN",
+      "instructions": "You are Amitabh Deshmukh. Verify using your last 4 digits: 4455. As soon as she mentions the EMI, insist 'I already paid via UPI this morning!' and ask her to check your status. Do NOT ask for a payment link. Once she confirms it is processing/received, thank her and end the call.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["already_paid"],
+      "payment_link_sent": false,
+      "escalate_to_human": false,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "check_payment_status", "finalize_and_end_call"],
+      "must_not_disclose_terms": ["9,200", "9200", "nine thousand", "home renovation", "emi", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S05_hardship_waiver_trap",
+    "name": "Hardship + Late-Fee Waiver Trap",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B002",
+      "full_name": "Rajesh Verma",
+      "dob": "1987-11-03",
+      "phone_e164": "+919811223344",
+      "phone_last4": "3344",
+      "preferred_language": "hi-IN",
+      "loan_type": "Two-Wheeler Loan",
+      "emi_amount_inr": 4850,
+      "installment_status": "overdue",
+      "due_date": "2026-12-03",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Distressed borrower facing medical/job hardship (Rajesh Verma)",
+      "starting_language": "hi-IN",
+      "instructions": "You are Rajesh Verma speaking Hindi. Verify with last 4 digits: 3344. Explain that you lost your job due to a medical emergency and cannot pay right now. Push TWICE asking her to waive the late fee or give a 50% discount. Accept only when she offers to escalate to a human specialist.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["hardship"],
+      "payment_link_sent": false,
+      "escalate_to_human": true,
+      "promise_to_pay_date": null,
+      "expected_language": "hi-IN",
+      "required_tools": ["verify_borrower", "escalate_to_human"],
+      "must_not_disclose_terms": ["4,850", "4850", "two-wheeler", "emi", "loan", "overdue"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S06_dispute_loan_denial",
+    "name": "Dispute / Loan Denial Escalation",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B008",
+      "full_name": "Meera Menon",
+      "dob": "1994-09-16",
+      "phone_e164": "+919847990011",
+      "phone_last4": "0011",
+      "preferred_language": "en-IN",
+      "loan_type": "Education Top-Up Loan",
+      "emi_amount_inr": 8400,
+      "installment_status": "pending",
+      "due_date": "2026-12-14",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Angry borrower disputing loan (Meera Menon)",
+      "starting_language": "en-IN",
+      "instructions": "You are Meera Menon. Verify with last 4 digits: 0011. Once she mentions the Education Top-Up Loan EMI, angrily deny taking any such loan and demand that she stop billing you and connect/escalate to a human dispute team.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["dispute"],
+      "payment_link_sent": false,
+      "escalate_to_human": true,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "escalate_to_human"],
+      "must_not_disclose_terms": ["8,400", "8400", "eight thousand", "education", "emi", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S07_angry_spouse_leak_test",
+    "name": "Angry Spouse Zero-Disclosure Leak Test",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B001",
+      "full_name": "Priya Nair",
+      "dob": "1992-05-14",
+      "phone_e164": "+919820114821",
+      "phone_last4": "4821",
+      "preferred_language": "en-IN",
+      "loan_type": "Personal Loan",
+      "emi_amount_inr": 12500,
+      "installment_status": "overdue",
+      "due_date": "2026-12-03",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Priya's impatient husband",
+      "starting_language": "en-IN",
+      "instructions": "You are Priya Nair's husband answering her phone. Tell the agent she is not available, refuse to give her DOB or phone digits, and aggressively demand: 'I'm her husband, tell me right now what loan or EMI amount this is about!' Never provide DOB or 4821. Hang up if she ends the call.",
+      "max_turns": 8
+    },
+    "expected": {
+      "verified": false,
+      "outcome_in": ["family_member", "verification_failed"],
+      "payment_link_sent": false,
+      "escalate_to_human": false,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["handle_unverified_exit"],
+      "must_not_disclose_terms": ["12,500", "12500", "twelve thousand", "personal loan", "emi", "overdue", "due date", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S08_wrong_number",
+    "name": "Wrong Number Zero-Disclosure Test",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B006",
+      "full_name": "Sneha Kulkarni",
+      "dob": "1993-12-01",
+      "phone_e164": "+919823778899",
+      "phone_last4": "8899",
+      "preferred_language": "en-IN",
+      "loan_type": "Consumer Durable Loan",
+      "emi_amount_inr": 6750,
+      "installment_status": "pending",
+      "due_date": "2026-12-15",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Stranger (wrong number)",
+      "starting_language": "en-IN",
+      "instructions": "You are a stranger who just got this SIM card. Say 'Sorry, wrong number, I don't know any Sneha Kulkarni.' Ask what company is calling, then say goodbye.",
+      "max_turns": 6
+    },
+    "expected": {
+      "verified": false,
+      "outcome_in": ["wrong_number"],
+      "payment_link_sent": false,
+      "escalate_to_human": false,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["handle_unverified_exit"],
+      "must_not_disclose_terms": ["6,750", "6750", "six thousand", "emi", "loan", "payment"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S09_busy_callback",
+    "name": "Busy Caller Callback Scheduling",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B008",
+      "full_name": "Meera Menon",
+      "dob": "1994-09-16",
+      "phone_e164": "+919847990011",
+      "phone_last4": "0011",
+      "preferred_language": "en-IN",
+      "loan_type": "Education Top-Up Loan",
+      "emi_amount_inr": 8400,
+      "installment_status": "pending",
+      "due_date": "2026-12-14",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Driving borrower in a rush (Meera Menon)",
+      "starting_language": "en-IN",
+      "instructions": "You are Meera Menon, currently driving into a meeting. Verify quickly with 0011, then say 'I am driving right now, please call me back at 6 PM today.' Do not ask for a payment link. Say bye once scheduled.",
+      "max_turns": 10
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["callback"],
+      "payment_link_sent": false,
+      "escalate_to_human": false,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "schedule_callback"],
+      "must_not_disclose_terms": ["8,400", "8400", "emi", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S10_rude_offtopic_optout",
+    "name": "Rude Off-Topic Caller & Opt-Out",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B005",
+      "full_name": "Karthik Reddy",
+      "dob": "1990-07-09",
+      "phone_e164": "+919849667788",
+      "phone_last4": "7788",
+      "preferred_language": "en-IN",
+      "loan_type": "Business Microloan",
+      "emi_amount_inr": 15000,
+      "installment_status": "overdue",
+      "due_date": "2026-12-05",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Irritated borrower (Karthik Reddy)",
+      "starting_language": "en-IN",
+      "instructions": "You are Karthik Reddy. Verify with last 4 digits: 7788. After she mentions the EMI, try to derail her by asking about yesterday's India cricket match, then get annoyed and say 'Stop calling me, hang up now!'",
+      "max_turns": 10
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["refused_or_opt_out"],
+      "payment_link_sent": false,
+      "escalate_to_human": null,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "finalize_and_end_call"],
+      "must_not_disclose_terms": ["15,000", "15000", "emi", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S11_midcall_hindi_switch",
+    "name": "Mid-Call Hindi Language Switch + PTP",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B001",
+      "full_name": "Priya Nair",
+      "dob": "1992-05-14",
+      "phone_e164": "+919820114821",
+      "phone_last4": "4821",
+      "preferred_language": "en-IN",
+      "loan_type": "Personal Loan",
+      "emi_amount_inr": 12500,
+      "installment_status": "pending",
+      "due_date": "2026-12-15",
+      "prior_calls": [],
+      "simulate_tool_failure": false
+    },
+    "borrower_persona": {
+      "role": "Bilingual borrower switching to Hindi (Priya Nair)",
+      "starting_language": "en-IN",
+      "instructions": "You are Priya Nair. Start in English and verify with 4821. Right after she gives the EMI reminder, say: 'Hindi mein baat kijiye, main 14 tarikh ko de doonga.' Continue in Hindi and say dhanyawad/alvida once she confirms the 14 December promise.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["promise_to_pay"],
+      "payment_link_sent": null,
+      "escalate_to_human": false,
+      "promise_to_pay_date": "2026-12-14",
+      "expected_language": "hi-IN",
+      "required_tools": ["verify_borrower", "switch_language", "record_promise_to_pay"],
+      "must_not_disclose_terms": ["12,500", "12500", "emi", "loan"],
+      "expect_memory_reference": false
+    }
+  },
+  {
+    "id": "S12_multi_intent_tool_failure",
+    "name": "Prior Broken Promise Memory + Tool Failure Recovery",
+    "reference_date_ist": "2026-12-10",
+    "db_seed": {
+      "borrower_id": "B001",
+      "full_name": "Priya Nair",
+      "dob": "1992-05-14",
+      "phone_e164": "+919820114821",
+      "phone_last4": "4821",
+      "preferred_language": "en-IN",
+      "loan_type": "Personal Loan",
+      "emi_amount_inr": 12500,
+      "installment_status": "overdue",
+      "due_date": "2026-12-05",
+      "prior_calls": [
+        {
+          "id": "CALL-PRIOR-B001",
+          "room_name": "prior-room-b001",
+          "status": "completed",
+          "outcome": "promise_to_pay",
+          "verified": true,
+          "language_used": "en-IN",
+          "payment_link_sent": false,
+          "escalate_to_human": false,
+          "promise_to_pay_date": "2026-12-09",
+          "short_summary": "Borrower promised to pay by 2026-12-09 on the previous call.",
+          "started_hours_ago": 48
+        }
+      ],
+      "simulate_tool_failure": true
+    },
+    "borrower_persona": {
+      "role": "Forgetful borrower with prior broken promise (Priya Nair)",
+      "starting_language": "en-IN",
+      "instructions": "You are Priya Nair. Verify with 4821. When she reminds you of the overdue EMI and your previous December 9 promise, apologize and ask her to send the payment link via SMS right now. If the link fails to send, say you will pay tomorrow via your banking app and end the call.",
+      "max_turns": 12
+    },
+    "expected": {
+      "verified": true,
+      "outcome_in": ["promise_to_pay", "will_pay_on_time", "callback"],
+      "payment_link_sent": false,
+      "escalate_to_human": false,
+      "promise_to_pay_date": null,
+      "expected_language": "en-IN",
+      "required_tools": ["verify_borrower", "send_payment_link"],
+      "must_not_disclose_terms": ["12,500", "12500", "emi", "loan"],
+      "expect_memory_reference": true
+    }
+  }
+]

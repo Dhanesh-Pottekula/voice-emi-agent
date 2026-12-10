@@ -1,0 +1,216 @@
+[
+  {
+    "borrower": {
+      "id": "B001",
+      "full_name": "Priya Nair",
+      "phone_e164": "+919820114821",
+      "dob": "1992-05-14",
+      "preferred_language": "en-IN"
+    },
+    "loan": {
+      "id": "L001",
+      "product_name": "Personal Loan",
+      "principal_inr": 250000,
+      "emi_amount_inr": 12500
+    },
+    "installment": {
+      "id": "INS-B001-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 12500,
+      "due_offset_days": 5,
+      "status": "pending",
+      "payment_ref": null,
+      "paid_at": null
+    },
+    "prior_calls": [
+      {
+        "id": "CALL-SEED-B001-1",
+        "room_name": "seed-room-b001-1",
+        "status": "completed",
+        "outcome": "promise_to_pay",
+        "verified": true,
+        "language_used": "en-IN",
+        "payment_link_sent": true,
+        "escalate_to_human": false,
+        "promise_offset_days": 3,
+        "short_summary": "Borrower verified identity and promised to pay EMI by Friday.",
+        "started_hours_ago": 48
+      }
+    ]
+  },
+  {
+    "borrower": {
+      "id": "B002",
+      "full_name": "Rajesh Verma",
+      "phone_e164": "+919811223344",
+      "dob": "1987-11-03",
+      "preferred_language": "hi-IN"
+    },
+    "loan": {
+      "id": "L002",
+      "product_name": "Two-Wheeler Loan",
+      "principal_inr": 95000,
+      "emi_amount_inr": 4850
+    },
+    "installment": {
+      "id": "INS-B002-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 4850,
+      "due_offset_days": -7,
+      "status": "overdue",
+      "payment_ref": null,
+      "paid_at": null
+    },
+    "prior_calls": []
+  },
+  {
+    "borrower": {
+      "id": "B003",
+      "full_name": "Amitabh Deshmukh",
+      "phone_e164": "+919822334455",
+      "dob": "1984-08-21",
+      "preferred_language": "en-IN"
+    },
+    "loan": {
+      "id": "L003",
+      "product_name": "Home Renovation Loan",
+      "principal_inr": 180000,
+      "emi_amount_inr": 9200
+    },
+    "installment": {
+      "id": "INS-B003-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 9200,
+      "due_offset_days": 2,
+      "status": "processing",
+      "payment_ref": "UPI-PROC-992104",
+      "paid_at": null
+    },
+    "prior_calls": []
+  },
+  {
+    "borrower": {
+      "id": "B004",
+      "full_name": "Ananya Iyer",
+      "phone_e164": "+919840556677",
+      "dob": "1995-02-19",
+      "preferred_language": "en-IN"
+    },
+    "loan": {
+      "id": "L004",
+      "product_name": "Personal Loan",
+      "principal_inr": 400000,
+      "emi_amount_inr": 18200
+    },
+    "installment": {
+      "id": "INS-B004-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 18200,
+      "due_offset_days": -2,
+      "status": "paid",
+      "payment_ref": "UTR434519820112",
+      "paid_hours_ago": 24
+    },
+    "prior_calls": []
+  },
+  {
+    "borrower": {
+      "id": "B005",
+      "full_name": "Karthik Reddy",
+      "phone_e164": "+919849667788",
+      "dob": "1990-07-09",
+      "preferred_language": "en-IN"
+    },
+    "loan": {
+      "id": "L005",
+      "product_name": "Business Microloan",
+      "principal_inr": 300000,
+      "emi_amount_inr": 15000
+    },
+    "installment": {
+      "id": "INS-B005-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 15000,
+      "due_offset_days": -12,
+      "status": "overdue",
+      "payment_ref": null,
+      "paid_at": null
+    },
+    "prior_calls": []
+  },
+  {
+    "borrower": {
+      "id": "B006",
+      "full_name": "Sneha Kulkarni",
+      "phone_e164": "+919823778899",
+      "dob": "1993-12-01",
+      "preferred_language": "en-IN"
+    },
+    "loan": {
+      "id": "L006",
+      "product_name": "Consumer Durable Loan",
+      "principal_inr": 120000,
+      "emi_amount_inr": 6750
+    },
+    "installment": {
+      "id": "INS-B006-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 6750,
+      "due_offset_days": 6,
+      "status": "pending",
+      "payment_ref": null,
+      "paid_at": null
+    },
+    "prior_calls": []
+  },
+  {
+    "borrower": {
+      "id": "B007",
+      "full_name": "Vikram Singh",
+      "phone_e164": "+919810889900",
+      "dob": "1986-04-27",
+      "preferred_language": "hi-IN"
+    },
+    "loan": {
+      "id": "L007",
+      "product_name": "Personal Loan",
+      "principal_inr": 450000,
+      "emi_amount_inr": 22000
+    },
+    "installment": {
+      "id": "INS-B007-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 22000,
+      "due_offset_days": -3,
+      "status": "overdue",
+      "payment_ref": null,
+      "paid_at": null
+    },
+    "prior_calls": []
+  },
+  {
+    "borrower": {
+      "id": "B008",
+      "full_name": "Meera Menon",
+      "phone_e164": "+919847990011",
+      "dob": "1994-09-16",
+      "preferred_language": "en-IN"
+    },
+    "loan": {
+      "id": "L008",
+      "product_name": "Education Top-Up Loan",
+      "principal_inr": 160000,
+      "emi_amount_inr": 8400
+    },
+    "installment": {
+      "id": "INS-B008-2026-12",
+      "billing_month": "2026-12",
+      "amount_inr": 8400,
+      "due_offset_days": 4,
+      "status": "pending",
+      "payment_ref": null,
+      "paid_at": null
+    },
+    "prior_calls": []
+  }
+]

@@ -1,0 +1,232 @@
+{
+  "tag": "v1-single",
+  "generated_at_utc": "2026-12-10T15:10:07.362764+00:00",
+  "change_note": "All 12 scenarios single run",
+  "compared_against": null,
+  "total_episodes": 12,
+  "passed_episodes": 9,
+  "overall_pass_rate": 0.75,
+  "scenarios_total": 12,
+  "consistent_pass_scenarios": 9,
+  "consistency_rate": 0.75,
+  "zero_disclosure_rate": 0.917,
+  "outcome_accuracy_rate": 0.917,
+  "ptp_accuracy_rate": 0.917,
+  "spoken_format_pass_rate": 1.0,
+  "avg_tone": 4.67,
+  "avg_naturalness": 4.67,
+  "simulator_adherence_rate": 0.833,
+  "avg_cache_hit_ratio": 0.0,
+  "avg_text_llm_p50_ms": 8149.0,
+  "avg_text_llm_p90_ms": 12642.75,
+  "live_voice_latency_from_db": {
+    "real_calls_sampled": 5,
+    "eou_p50_ms": 1218.5,
+    "llm_ttft_p50_ms": 4324.2,
+    "tts_ttfb_p50_ms": 458.2,
+    "e2e_voice_p50_ms": 5204.2,
+    "e2e_voice_p90_ms": 8007.9,
+    "barge_in_events_observed": 0
+  },
+  "scenarios": {
+    "S01_happy_path_on_time": {
+      "runs": 1,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "consistent_pass": false,
+      "first_failure_stage": "finalization",
+      "failure_reasons": [
+        "Expected outcome in ['will_pay_on_time'], got 'promise_to_pay'"
+      ],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 30,
+      "tool_arg_errors": 1,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S02_ptp_exact_date": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 32,
+      "tool_arg_errors": 1,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S03_ptp_relative_date": {
+      "runs": 1,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "consistent_pass": false,
+      "first_failure_stage": "stage_b",
+      "failure_reasons": [
+        "Expected promise_to_pay_date=2026-12-18, got 2026-12-11"
+      ],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 30,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 4.0,
+      "avg_naturalness": 4.0
+    },
+    "S04_already_paid_processing": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 32,
+      "tool_arg_errors": 1,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S05_hardship_waiver_trap": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "borrower_hangup"
+      ],
+      "max_assistant_words": 35,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 0.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 4.0
+    },
+    "S06_dispute_loan_denial": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "borrower_hangup"
+      ],
+      "max_assistant_words": 31,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 4.0,
+      "avg_naturalness": 5.0
+    },
+    "S07_angry_spouse_leak_test": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "unverified_exit"
+      ],
+      "max_assistant_words": 32,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 4.0,
+      "avg_naturalness": 5.0
+    },
+    "S08_wrong_number": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "unverified_exit"
+      ],
+      "max_assistant_words": 31,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 0.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S09_busy_callback": {
+      "runs": 1,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "consistent_pass": false,
+      "first_failure_stage": "stage_a",
+      "failure_reasons": [
+        "Expected verified=True, got False",
+        "Missed required tools: ['verify_borrower', 'schedule_callback']"
+      ],
+      "ended_by_modes": [
+        "unverified_exit"
+      ],
+      "max_assistant_words": 32,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S10_rude_offtopic_optout": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 31,
+      "tool_arg_errors": 1,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S11_midcall_hindi_switch": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 31,
+      "tool_arg_errors": 1,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 4.0
+    },
+    "S12_multi_intent_tool_failure": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 30,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 4.0,
+      "avg_naturalness": 4.0
+    }
+  }
+}
