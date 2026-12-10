@@ -10,11 +10,15 @@ def build_voice_llm(settings: Settings):
             raise ValueError(
                 "GROQ_API_KEY is required when using voice_llm_provider='groq'."
             )
-        return openai.LLM(
-            model=settings.voice_llm_model,
-            base_url=settings.groq_base_url,
-            api_key=settings.groq_api_key,
-        )
+        kwargs: dict[str, object] = {
+            "model": settings.voice_llm_model,
+            "base_url": settings.groq_base_url,
+            "api_key": settings.groq_api_key,
+            "parallel_tool_calls": False,
+        }
+        if "gpt-oss" in settings.voice_llm_model.lower():
+            kwargs["reasoning_effort"] = "low"
+        return openai.LLM(**kwargs)  # type: ignore[arg-type]
     if settings.voice_llm_provider == "openai":
         return openai.LLM(
             model=settings.voice_llm_model,

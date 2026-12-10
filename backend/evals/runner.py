@@ -180,10 +180,6 @@ class EvalRunner:
                         f"{status_str} ({len(episode.transcript)} turns, {p50}ms p50)"
                     )
 
-                    if counter < total:
-                        print("Waiting 60s before next scenario...")
-                        await asyncio.sleep(60.0)
-
         return results
 
     async def _run_single_episode(

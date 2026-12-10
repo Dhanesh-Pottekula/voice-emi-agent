@@ -292,6 +292,8 @@ export function CallConsole({
   borrowerName,
   onCallEnded,
 }: CallConsoleProps) {
+  const hasConnectedRef = useRef(false);
+
   return (
     <LiveKitRoom
       serverUrl={session.livekit_url}
@@ -299,7 +301,14 @@ export function CallConsole({
       audio={true}
       video={false}
       connect={true}
-      onDisconnected={() => onCallEnded(session.call_session_id)}
+      onConnected={() => {
+        hasConnectedRef.current = true;
+      }}
+      onDisconnected={() => {
+        if (hasConnectedRef.current) {
+          onCallEnded(session.call_session_id);
+        }
+      }}
     >
       <RoomAudioRenderer />
       <InnerCallConsole

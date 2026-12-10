@@ -20,7 +20,7 @@ from livekit.agents import (
     WorkerOptions,
     cli,
 )
-from livekit.plugins import deepgram, sarvam, silero
+from livekit.plugins import deepgram, sarvam
 
 from app.config import get_settings
 from app.db.engine import AsyncSessionFactory
@@ -123,8 +123,8 @@ async def _extract_outcome_with_llm(
 
 
 def prewarm_process(proc: JobProcess) -> None:
-    """Prewarm Silero VAD in the worker process."""
-    proc.userdata["vad"] = silero.VAD.load()
+    """No local VAD or turn-detector models loaded; Deepgram Flux handles turn detection in the cloud."""
+    pass
 
 
 async def entrypoint(ctx: JobContext) -> None:
@@ -185,9 +185,11 @@ async def entrypoint(ctx: JobContext) -> None:
         settings.voice_llm_model,
     )
     llm = build_voice_llm(settings)
-    stt = deepgram.STT(
-        model="nova-3",
-        language="multi",
+    stt = deepgram.STTv2(
+        model="flux-general-multi",
+        eager_eot_threshold=0.4,
+        eot_threshold=0.7,
+        eot_timeout_ms=2500,
         api_key=settings.deepgram_api_key,
     )
     tts = sarvam.TTS(
@@ -195,15 +197,15 @@ async def entrypoint(ctx: JobContext) -> None:
         speaker="ritu",
         api_key=settings.sarvam_api_key,
     )
-    vad = ctx.proc.userdata.get("vad") or silero.VAD.load()
 
     session = AgentSession(
+        vad=None,
         stt=stt,
         llm=llm,
         tts=tts,
-        vad=vad,
-        min_endpointing_delay=0.2,
-        max_endpointing_delay=0.6,
+        turn_detection="stt",
+        min_endpointing_delay=0.0,
+        min_interruption_words=1,
         preemptive_generation=True,
         user_away_timeout=45.0,
         allow_interruptions=True,

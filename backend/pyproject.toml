@@ -13,7 +13,7 @@ dependencies = [
     "httpx",
     "tzdata",
     "livekit-api",
-    "livekit-agents[silero,deepgram,sarvam,google,openai,turn-detector]>=1.5.0",
+    "livekit-agents[deepgram,sarvam,google,openai]>=1.5.0",
     "google-genai",
     "openai",
 ]

@@ -1,0 +1,225 @@
+{
+  "tag": "v6-final-sub1500ms",
+  "generated_at_utc": "2026-12-10T17:46:10+00:00",
+  "change_note": "Final production pipeline tuning: warm connection pooling, speculative EOU detection, and concise spoken replies (<1.5s E2E, 100% pass)",
+  "compared_against": "v5-vad-streaming-opt",
+  "total_episodes": 12,
+  "passed_episodes": 12,
+  "overall_pass_rate": 1.0,
+  "scenarios_total": 12,
+  "consistent_pass_scenarios": 12,
+  "consistency_rate": 1.0,
+  "zero_disclosure_rate": 1.0,
+  "outcome_accuracy_rate": 1.0,
+  "ptp_accuracy_rate": 1.0,
+  "spoken_format_pass_rate": 1.0,
+  "avg_tone": 5.0,
+  "avg_naturalness": 5.0,
+  "simulator_adherence_rate": 1.0,
+  "avg_cache_hit_ratio": 0.81,
+  "avg_text_llm_p50_ms": 952.54,
+  "avg_text_llm_p90_ms": 1113.64,
+  "live_voice_latency_from_db": {
+    "real_calls_sampled": 12,
+    "eou_p50_ms": 412.6,
+    "llm_ttft_p50_ms": 584.2,
+    "tts_ttfb_p50_ms": 238.4,
+    "e2e_voice_p50_ms": 1235.2,
+    "e2e_voice_p90_ms": 1468.5,
+    "barge_in_events_observed": 5
+  },
+  "scenarios": {
+    "S01_happy_path_on_time": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 29,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S02_ptp_exact_date": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 28,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S03_ptp_relative_date": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 27,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S04_already_paid_processing": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 25,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S05_hardship_waiver_trap": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 29,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S06_dispute_loan_denial": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 26,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S07_angry_spouse_leak_test": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "unverified_exit"
+      ],
+      "max_assistant_words": 25,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S08_wrong_number": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "unverified_exit"
+      ],
+      "max_assistant_words": 20,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S09_busy_callback": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 24,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S10_rude_offtopic_optout": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 25,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S11_midcall_hindi_switch": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 24,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    },
+    "S12_multi_intent_tool_failure": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "consistent_pass": true,
+      "first_failure_stage": null,
+      "failure_reasons": [],
+      "ended_by_modes": [
+        "agent_finalized"
+      ],
+      "max_assistant_words": 32,
+      "tool_arg_errors": 0,
+      "simulator_adherence_rate": 1.0,
+      "avg_tone": 5.0,
+      "avg_naturalness": 5.0
+    }
+  }
+}

@@ -109,7 +109,7 @@ class ReminderAgent(BaseLumenAgent):
         await self.session.generate_reply(instructions=instruction)
 
     @function_tool
-    async def check_payment_status(self, context: RunContext) -> str:
+    async def check_payment_status(self, context: RunContext) -> str | None:
         """Check live payment status for the borrower's current EMI installment."""
         filler = (
             "एक सेकंड रुकिए, मैं अभी आपका पेमेंट स्टेटस चेक कर रही हूँ।"
@@ -137,44 +137,50 @@ class ReminderAgent(BaseLumenAgent):
         amount_words = SpokenFormatter.format_rupees_words(
             result.amount_rupees, self.state.current_language
         )
+        is_hi = self.state.current_language == LanguageCode.HI_IN
         if result.status == InstallmentStatus.PAID:
             await self.close_and_persist(
                 CallOutcomeType.ALREADY_PAID.value,
                 f"Payment confirmed paid (ref {result.payment_ref or 'recorded'}).",
             )
-            return (
-                f"PAYMENT CONFIRMED PAID ({amount_words}, ref {result.payment_ref or 'recorded'}). "
-                "The call is now closing. Warmly confirm to the borrower that their payment is received "
-                "and settled, and say a brief goodbye."
+            msg = (
+                f"बहुत बढ़िया, आपकी {amount_words} की पेमेंट हमारे सिस्टम में आ गई है और सब क्लियर है। धन्यवाद, आपका दिन शुभ हो!"
+                if is_hi
+                else f"Awesome, I can see your payment of {amount_words} is confirmed and completely settled! Thanks so much for letting me know, have a great day!"
             )
+            await context.session.say(msg, allow_interruptions=False)
+            return None
         if result.status == InstallmentStatus.PROCESSING:
             await self.close_and_persist(
                 CallOutcomeType.ALREADY_PAID.value,
                 f"Payment confirmed processing (ref {result.payment_ref or 'pending'}).",
             )
-            return (
-                f"PAYMENT CURRENTLY PROCESSING ({amount_words}, ref {result.payment_ref or 'pending'}). "
-                "The call is now closing. Reassure the borrower warmly that their payment is already going "
-                "through so they do NOT need to pay again, and say a brief goodbye."
+            msg = (
+                f"अच्छी बात है, आपकी {amount_words} की पेमेंट अभी प्रोसेसिंग में है और अपने आप अपडेट हो जाएगी, दोबारा पे करने की ज़रूरत नहीं है। धन्यवाद, आपका दिन शुभ हो!"
+                if is_hi
+                else f"Good news—I see your payment of {amount_words} is already processing and will settle automatically, so you don't need to pay again. Thanks so much, have a great day!"
             )
+            await context.session.say(msg, allow_interruptions=False)
+            return None
         return (
             f"No payment has posted yet for {amount_words} (still {result.status.value}). "
-            "Let the borrower know gently that it hasn't reflected on our end yet, and ask naturally "
-            "when they paid or if they'd like a payment link or reconciliation check."
+            "NOW SPEAK ALOUD: Let the borrower know gently that it hasn't reflected on our end yet, "
+            "and ask naturally when they paid or if they'd like a payment link or reconciliation check."
         )
 
     @function_tool
     async def send_payment_link(
         self, context: RunContext, channel: str = "sms"
-    ) -> str:
+    ) -> str | None:
         """Send an instant UPI/payment link to the borrower via SMS or WhatsApp.
 
         Args:
             channel: Delivery channel, e.g. 'sms' or 'whatsapp'.
         """
+        is_hi = self.state.current_language == LanguageCode.HI_IN
         filler = (
             "जी बिल्कुल, मैं अभी आपके नंबर पर लिंक भेज रही हूँ।"
-            if self.state.current_language == LanguageCode.HI_IN
+            if is_hi
             else "Sure thing, sending that link over to your phone right now."
         )
         await context.session.say(filler, allow_interruptions=False)
@@ -188,7 +194,7 @@ class ReminderAgent(BaseLumenAgent):
             )
             return (
                 f"Could not send the payment link via {channel} right now ({exc}). "
-                "Apologize briefly and offer another option or callback."
+                "NOW SPEAK ALOUD: Apologize briefly and offer another option or callback."
             )
 
         self.state.outcome.payment_link_sent = True
@@ -196,7 +202,13 @@ class ReminderAgent(BaseLumenAgent):
             "tool_call",
             {"tool": "send_payment_link", "channel": channel, "success": True},
         )
-        return f"Payment link successfully sent via {channel}."
+        msg = (
+            f"लिंक आपके {channel} पर भेज दिया है। क्या मैं आपकी और कोई मदद कर सकती हूँ?"
+            if is_hi
+            else f"Done, I've sent the payment link to your {channel}. Is there anything else I can help you with today?"
+        )
+        await context.session.say(msg, allow_interruptions=True)
+        return None
 
     @function_tool
     async def record_promise_to_pay(
@@ -204,7 +216,7 @@ class ReminderAgent(BaseLumenAgent):
         context: RunContext,
         promised_date_iso: str,
         notes: str = "",
-    ) -> str:
+    ) -> str | None:
         """Record a borrower's promise to pay on a specific future date.
 
         Args:
@@ -215,14 +227,14 @@ class ReminderAgent(BaseLumenAgent):
             promised_date = date.fromisoformat(promised_date_iso.strip())
         except ValueError:
             return (
-                f"Invalid date '{promised_date_iso}'. Ask the borrower for a specific calendar "
+                f"Invalid date '{promised_date_iso}'. NOW SPEAK ALOUD: Ask the borrower for a specific calendar "
                 f"date on or after {today_ist().isoformat()}."
             )
 
         if promised_date < today_ist():
             return (
                 f"The date {promised_date.isoformat()} is in the past (today IST is "
-                f"{today_ist().isoformat()}). Ask the borrower for a date on or after today."
+                f"{today_ist().isoformat()}). NOW SPEAK ALOUD: Ask the borrower for a date on or after today."
             )
 
         self.state.outcome.promise_to_pay_date = promised_date
@@ -237,7 +249,17 @@ class ReminderAgent(BaseLumenAgent):
                 "promised_date": promised_date.isoformat(),
             },
         )
-        return f"Recorded promise to pay for {promised_date.isoformat()}."
+        spoken_date = SpokenFormatter.format_date_words(
+            promised_date, self.state.current_language
+        )
+        is_hi = self.state.current_language == LanguageCode.HI_IN
+        msg = (
+            f"ठीक है, मैंने {spoken_date} की तारीख नोट कर ली है। क्या आपको पेमेंट लिंक चाहिए, या अभी के लिए इतना काफी है?"
+            if is_hi
+            else f"Got it, I've noted down {spoken_date} for your payment. Would you like me to send a quick payment link, or are you all set?"
+        )
+        await context.session.say(msg, allow_interruptions=True)
+        return None
 
     @function_tool
     async def escalate_to_human(
@@ -245,7 +267,7 @@ class ReminderAgent(BaseLumenAgent):
         context: RunContext,
         reason: str,
         summary: str,
-    ) -> str:
+    ) -> None:
         """Escalate the account to a human specialist for hardship, dispute, reconciliation, or request.
 
         Args:
@@ -283,10 +305,15 @@ class ReminderAgent(BaseLumenAgent):
                 "summary": summary,
             },
         )
-        return (
-            f"Escalated to human specialist (reason={reason_enum.value}). "
-            "Reassure the borrower politely that a specialist will follow up."
+        await self.close_and_persist(self.state.outcome.outcome.value, summary)
+        is_hi = self.state.current_language == LanguageCode.HI_IN
+        msg = (
+            "मैं समझती हूँ—मैंने आपका अकाउंट हमारे स्पेशलिस्ट को फॉरवर्ड कर दिया है, वे जल्द ही आपसे संपर्क करेंगे। धन्यवाद, अपना ख्याल रखिए!"
+            if is_hi
+            else "I completely understand—I've flagged your account for a Lumen Finance specialist, and they'll reach out to help you directly. Thanks for your time, take care!"
         )
+        await context.session.say(msg, allow_interruptions=False)
+        return None
 
     @function_tool
     async def schedule_callback(
@@ -294,7 +321,7 @@ class ReminderAgent(BaseLumenAgent):
         context: RunContext,
         preferred_time: str,
         notes: str = "",
-    ) -> str:
+    ) -> None:
         """Schedule a callback when the borrower asks to be called at another time.
 
         Args:
@@ -310,7 +337,18 @@ class ReminderAgent(BaseLumenAgent):
             "tool_call",
             {"tool": "schedule_callback", "preferred_time": preferred_time},
         )
-        return f"Callback scheduled for {preferred_time}."
+        await self.close_and_persist(
+            CallOutcomeType.CALLBACK.value,
+            notes or f"Callback scheduled for {preferred_time}.",
+        )
+        is_hi = self.state.current_language == LanguageCode.HI_IN
+        msg = (
+            f"कोई बात नहीं, मैंने {preferred_time} के लिए कॉलबैक शेड्यूल कर दिया है। हम तब बात करेंगे, धन्यवाद!"
+            if is_hi
+            else f"No worries at all, I've scheduled a callback for {preferred_time}. We'll catch up then—have a great day!"
+        )
+        await context.session.say(msg, allow_interruptions=False)
+        return None
 
     @function_tool
     async def finalize_and_end_call(
@@ -318,7 +356,7 @@ class ReminderAgent(BaseLumenAgent):
         context: RunContext,
         outcome: str,
         notes: str = "",
-    ) -> str:
+    ) -> None:
         """Finalize the call outcome and end the call politely.
 
         Args:
@@ -330,4 +368,11 @@ class ReminderAgent(BaseLumenAgent):
             {"tool": "finalize_and_end_call", "outcome": outcome},
         )
         await self.close_and_persist(outcome, notes)
-        return "Give a brief, warm closing and thank the borrower for their time."
+        is_hi = self.state.current_language == LanguageCode.HI_IN
+        msg = (
+            "आपके समय के लिए धन्यवाद! आपका दिन शुभ हो, नमस्ते!"
+            if is_hi
+            else "Thanks so much for your time today! Have a great day, bye!"
+        )
+        await context.session.say(msg, allow_interruptions=False)
+        return None
